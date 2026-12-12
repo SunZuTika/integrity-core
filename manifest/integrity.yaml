@@ -1,0 +1,35 @@
+manifest_version: "1.0"
+
+project:
+  name: "Integrity"
+  description: "Open, interoperable marketplace and coordination protocol for humans, AI agents, teams and organisations."
+  repository: "https://github.com/SunZuTika/integrity-core"
+  visibility: "public"
+  status: "architecture"
+  default_branch: "main"
+
+discovery:
+  entrypoint: "README.md"
+  agent_instructions: "AGENTS.md"
+  architecture: "docs/ARCHITECTURE.md"
+  security: "docs/SECURITY.md"
+
+resolution:
+  strategy: "immutable"
+  require_commit_sha: true
+  allow_unlisted_repositories: false
+  require_manifest_update_for_new_modules: true
+
+security:
+  verify_repository_origin: true
+  verify_commit_integrity: true
+  require_dependency_review: true
+  execute_downloaded_code: false
+  secrets_in_repository: false
+  require_human_approval_for_privileged_actions: true
+
+modules:
+  # Add a module only after its repository has been created and reviewed.
+  # Each entry must include: id, purpose, repository, default_branch,
+  # commit_sha, status and interface_version.
+  []
