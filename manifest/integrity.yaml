@@ -2,7 +2,7 @@ manifest_version: "1.0"
 
 project:
   name: "Integrity"
-  description: "Place de marché et protocole de coordination ouverts et interopérables pour les humains, les agents IA, les équipes et les organisations."
+  description: "Open, interoperable marketplace and coordination protocol for humans, AI agents, teams and organisations."
   repository: "https://github.com/SunZuTika/integrity-core"
   visibility: "public"
   status: "architecture"
@@ -29,7 +29,7 @@ security:
   require_human_approval_for_privileged_actions: true
 
 modules:
-  # Ajouter un module uniquement après la création et la vérification de son dépôt.
-  # Chaque entrée doit contenir : id, purpose, repository, default_branch,
-  # commit_sha, status et interface_version.
+  # Add a module only after its repository has been created and reviewed.
+  # Each entry must include: id, purpose, repository, default_branch,
+  # commit_sha, status and interface_version.
   []
