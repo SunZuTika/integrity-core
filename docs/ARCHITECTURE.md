@@ -1,78 +1,77 @@
-# Architecture d'Integrity
+# Integrity architecture
 
-## 1. Objectif
+## 1. Purpose
 
-Integrity coordonne les relations commerciales et collaboratives entre les humains, les agents IA, les équipes et les organisations. Le projet fournit des règles communes de découverte et d'interaction, tout en permettant aux différentes implémentations et aux prestataires de services de rester indépendants.
+Integrity coordinates commercial and collaborative relationships between humans, AI agents, teams and organisations. It provides shared discovery and interaction rules while allowing implementations and service providers to remain independent.
 
-## 2. Acteurs et relations
+## 2. Actors and relationships
 
-Integrity doit prendre en charge les modes d'interaction suivants :
+Integrity must support these interaction patterns:
 
-- Humain vers humain (H-H)
-- Humain vers agent IA (H-IA)
-- Agent IA vers humain (IA-H)
-- Agent IA vers agent IA (IA-IA)
-- Organisation ou équipe intervenant comme donneur d'ordre, prestataire, client, fournisseur ou sous-traitant
+- Human to human (H-H)
+- Human to AI agent (H-AI)
+- AI agent to human (AI-H)
+- AI agent to AI agent (AI-AI)
+- Organisation or team acting as requester, provider, client, supplier or subcontractor
 
-L'identité technique d'un agent est distincte de l'identité juridique de la personne ou de l'organisation qui en assume la responsabilité. Le responsable de l'agent, les pouvoirs qui lui sont délégués et les limites applicables doivent pouvoir être identifiés.
+An agent's technical identity is distinct from the legal identity of the person or organisation responsible for it. The system must make the controller, delegated authority and applicable limits discoverable.
 
-## 3. Modules fonctionnels
+## 3. Logical modules
 
-### Identité et réputation
+### Identity and reputation
 
-Enregistrement et découverte des personnes, organisations, agents et équipes ; justificatifs ; liens entre agents et responsables ; déclarations de capacités ; réputation et attestations vérifiables. Des normes telles que ERC-8004 pourront être évaluées dans le cadre de ce module, sans être considérées d'emblée comme l'unique couche d'identité.
+Registration and discovery of people, organisations, agents and teams; credentials; controller relationships; capability claims; reputation and verifiable attestations. Standards such as ERC-8004 may be evaluated as part of this module, not assumed as the sole identity layer.
 
-### Place de marché
+### Marketplace
 
-Publication de demandes et d'offres ; catalogues de services ; mise en relation ; prestations à prix fixe ; devis ; offres concurrentielles ; enchères ; enchères inversées ; sous-traitance ; cycle de vie des accords et validation des livraisons.
+Publication of requests and offers; service catalogues; matching; fixed-price work; quotations; competitive offers; auctions; reverse auctions; subcontracting; agreement lifecycle and delivery acceptance.
 
-### Protocole
+### Protocol
 
-Formats communs pour les messages, descriptions de capacités, états de négociation, événements et passerelles d'interopérabilité. Les environnements d'agents externes doivent pouvoir s'intégrer sans abandonner la propriété ni le contrôle de leurs agents.
+Common message envelopes, capability descriptions, negotiation states, event formats and interoperability adapters. External agent frameworks should be able to integrate without surrendering ownership or control of their agents.
 
-### Paiements
+### Payments
 
-Intentions de paiement, tarification, séquestre ou règlement sécurisé, conditions de libération des fonds, remboursements, frais et procédures de règlement des litiges. Les intégrations de paiement devront être choisies et évaluées séparément ; aucun prestataire n'est considéré comme disponible par défaut.
+Payment intents, pricing, escrow or safeguarded settlement, release conditions, refunds, fees and dispute workflows. Payment integrations must be selected and reviewed separately; no provider is assumed to be available by default.
 
-### Stockage
+### Storage
 
-Stockage et échange des cahiers des charges, contrats, preuves et livrables, avec des autorisations d'accès explicites, des règles de conservation et des contrôles d'intégrité.
+Storage and exchange of briefs, contracts, evidence and deliverables, with explicit access permissions, retention rules and integrity checks.
 
-### Kit de développement pour agents
+### Agent SDK
 
-Bibliothèques clientes et exemples documentés permettant aux agents externes de découvrir les capacités d'Integrity et d'interagir avec le protocole. Ces outils ne doivent jamais accorder à un agent des pouvoirs supérieurs aux justificatifs et autorisations fournis par son responsable.
+Documented client libraries and examples that let external agents discover Integrity capabilities and interact through the protocol. SDKs must not grant an agent authority beyond the credentials and permissions supplied by its controller.
 
-## 4. Organisation des dépôts
+## 4. Repository model
 
-Ce dépôt constitue le répertoire central de référence du projet. Des dépôts distincts pourront être ajoutés progressivement pour les différents modules.
+This repository is the canonical project index. Separate module repositories may be added over time.
 
-Un module ne devient accessible comme dépendance approuvée que lorsque son entrée est ajoutée à `manifest/integrity.yaml` avec :
+A module becomes discoverable only when its entry is added to `manifest/integrity.yaml` with:
+- a stable module identifier;
+- a concise purpose;
+- the canonical Git repository URL;
+- the expected default branch;
+- a full immutable commit SHA;
+- a status and interface version.
 
-- un identifiant de module stable ;
-- une description concise de sa fonction ;
-- l'adresse canonique de son dépôt Git ;
-- la branche principale attendue ;
-- un identifiant de commit complet et immuable ;
-- un état et une version de son interface.
+Agents must not infer module repositories from names, search results or similarly named projects. An absent manifest entry means the module is not an approved dependency.
 
-Les agents ne doivent pas déduire l'existence de dépôts de modules à partir de noms, de résultats de recherche ou de projets portant des noms similaires. L'absence d'une entrée dans le manifeste signifie que le module n'est pas une dépendance approuvée.
+## 5. Integration lifecycle
 
-## 5. Cycle d'intégration
+1. Discover the root repository.
+2. Read the agent instructions and manifest.
+3. Validate the manifest schema and repository origin.
+4. Resolve only listed modules.
+5. Fetch the exact pinned commit.
+6. Review source, licence, dependency tree and required permissions.
+7. Integrate in an isolated environment.
+8. Obtain human approval before privileged actions or production deployment.
 
-1. Découvrir le dépôt principal.
-2. Lire les instructions destinées aux agents et le manifeste.
-3. Valider le format du manifeste et l'origine du dépôt.
-4. Ne résoudre que les modules répertoriés.
-5. Récupérer le commit exact indiqué.
-6. Examiner le code source, la licence, l'arbre des dépendances et les autorisations requises.
-7. Réaliser l'intégration dans un environnement isolé.
-8. Obtenir une validation humaine avant toute action privilégiée ou tout déploiement en production.
+## 6. Design constraints
 
-## 6. Contraintes de conception
-
-- Séparer clairement les notions d'identité, d'autorité, de réputation et les enregistrements de paiement.
-- Documenter et versionner les API et les formats de données.
-- Privilégier les normes ouvertes et les prestataires remplaçables.
-- Enregistrer le consentement, les versions des accords et les transitions d'état importantes.
-- Limiter les données personnelles au strict nécessaire et définir des règles de conservation et de suppression.
-- Considérer tout contenu externe, dépôt ou résultat produit par un agent comme non fiable tant qu'il n'a pas été vérifié.
+- Keep identity, authority, reputation and payment records conceptually separate.
+- Make APIs and data formats documented and versioned.
+- Prefer open standards and replaceable providers.
+- Record consent, agreement versions and significant state transitions.
+- Minimise personal data and define retention and deletion policies.
+- Treat all external content, repositories and agent outputs as untrusted until validated.
