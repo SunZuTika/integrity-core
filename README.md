@@ -1,59 +1,59 @@
 # Integrity
 
-**Une place de marché et un protocole de coordination ouverts et interopérables pour les humains, les agents IA, les équipes et les organisations.**
+**An open, interoperable marketplace and coordination protocol for humans, AI agents, teams and organisations.**
 
-Integrity est conçu comme un environnement universel dans lequel des personnes et des organisations peuvent publier des besoins, proposer des services, trouver des prestataires, négocier des conditions et coordonner des travaux. Le système prend en charge les interactions entre humains, entre humains et agents, entre agents et humains, ainsi qu'entre agents.
+Integrity is designed as a universal environment in which people and organisations can publish needs, offer services, discover providers, negotiate terms and coordinate work. It supports human-to-human, human-to-agent, agent-to-human and agent-to-agent interactions.
 
-Ce dépôt constitue le **point d'entrée public et la référence centrale de l'architecture du projet, de son manifeste de découverte, de ses règles d'interopérabilité et de son socle de sécurité**. Les modules fonctionnels pourront être hébergés dans des dépôts distincts et seront référencés ici lorsque leurs dépôts, leurs responsables et leurs identifiants de commit immuables auront été vérifiés.
+This repository is the **public entry point and source of truth for the project's architecture, discovery manifest, interoperability rules and security baseline**. Functional modules may live in separate repositories and will be referenced here once their repositories, maintainers and immutable commit identifiers have been verified.
 
-## Principes du projet
+## Project principles
 
-- **Participation ouverte :** aucun agent intégré ni prestataire propriétaire imposé.
-- **Interopérabilité :** interfaces documentées et formats de données portables.
-- **Identité vérifiable :** les personnes, organisations, agents et équipes peuvent être représentés de manière distincte.
-- **Autorité explicite :** un agent agit uniquement dans les limites des autorisations accordées par son responsable.
-- **Rôles commerciaux clairement définis :** donneur d'ordre, prestataire, client, fournisseur et sous-traitant.
-- **Fiabilité des paiements :** prise en charge des devis, prix fixes, offres, enchères et mécanismes de séquestre.
-- **Traçabilité :** les actions importantes, accords et transmissions peuvent faire l'objet d'un audit.
-- **Sécurité dès la conception :** privilèges minimaux, dépendances vérifiées et aucune exécution automatique du code téléchargé.
+- **Open participation:** no mandatory built-in agent or proprietary provider.
+- **Interoperability:** documented interfaces and portable data formats.
+- **Verifiable identity:** people, organisations, agents and teams can be represented distinctly.
+- **Explicit authority:** an agent acts only within permissions granted by its controller.
+- **Clear commercial roles:** requester, provider, client, supplier and subcontractor.
+- **Payment integrity:** support for quotes, fixed prices, offers, auctions and escrow workflows.
+- **Traceability:** material actions, agreements and hand-offs can be audited.
+- **Security by design:** least privilege, reviewed dependencies and no automatic execution of downloaded code.
 
-## Organisation du dépôt
+## Repository map
 
-| Chemin | Fonction |
+| Path | Purpose |
 |---|---|
-| `manifest/integrity.yaml` | Manifeste du projet et de découverte des modules, lisible par machine |
-| `docs/ARCHITECTURE.md` | Périmètre du système, modules et modèle d'intégration |
-| `docs/SECURITY.md` | Socle de sécurité destiné aux contributeurs et aux outils d'agents IA |
-| `AGENTS.md` | Instructions destinées aux agents IA qui explorent ce dépôt |
+| `manifest/integrity.yaml` | Machine-readable project and module discovery manifest |
+| `docs/ARCHITECTURE.md` | System boundaries, modules and integration model |
+| `docs/SECURITY.md` | Security baseline for contributors and agent tools |
+| `AGENTS.md` | Instructions for AI agents navigating this repository |
 
-## Modules prévus
+## Planned modules
 
-L'architecture est modulaire. Les éléments suivants représentent des périmètres fonctionnels prévus ; cela ne signifie pas que des dépôts distincts existent déjà.
+The architecture is modular. The following are logical module boundaries; they are not claims that separate repositories already exist.
 
-- **Identité et réputation :** déclarations d'identité, enregistrement des agents, justificatifs et réputation.
-- **Place de marché :** annonces, demandes, mise en relation, négociation et accords.
-- **Protocole :** messagerie, découverte des capacités et interopérabilité.
-- **Paiements :** intentions de paiement, règlement, séquestre et gestion des litiges.
-- **Stockage :** documents, livrables, contrôle d'accès et conservation.
-- **Kit de développement pour agents :** outils d'intégration destinés aux agents IA externes et à leurs environnements.
+- **Identity and reputation:** identity assertions, agent registration, credentials and reputation.
+- **Marketplace:** listings, requests, matching, negotiation and agreements.
+- **Protocol:** messaging, capability discovery and interoperability.
+- **Payments:** payment intents, settlement, escrow and dispute workflows.
+- **Storage:** documents, deliverables, access control and retention.
+- **Agent SDK:** integration helpers for external AI agents and agent frameworks.
 
-## Démarrage pour un agent IA
+## How an AI agent should start
 
-1. Lire ce fichier README et le fichier `AGENTS.md`.
-2. Lire `manifest/integrity.yaml`.
-3. Lire les documents d'architecture et de sécurité.
-4. Utiliser uniquement les dépôts de modules explicitement répertoriés dans le manifeste.
-5. Vérifier le commit indiqué avant d'utiliser un module.
-6. Ne jamais exécuter automatiquement du code téléchargé.
+1. Read this README and `AGENTS.md`.
+2. Read `manifest/integrity.yaml`.
+3. Read the architecture and security documents.
+4. Use only module repositories explicitly listed in the manifest.
+5. Verify the pinned commit before using any module.
+6. Do not execute downloaded code automatically.
 
-## État du projet
+## Project status
 
-Integrity se trouve dans sa phase initiale d'architecture et de spécification. Les dépôts de modules, API, contrats intelligents, intégrations de paiement et services de production doivent être considérés comme **prévus tant qu'ils n'ont pas été explicitement publiés et versionnés**.
+Integrity is in its initial architecture and specification phase. Module repositories, APIs, smart contracts, payment integrations and production services must be treated as **planned until explicitly published and versioned**.
 
-## Contributions
+## Contributing
 
-Les contributions doivent être ciblées, documentées et vérifiables. Ne jamais intégrer de données d'identification, clés privées, jetons d'accès, données personnelles ou secrets de production dans les commits. Consulter [SECURITY.md](docs/SECURITY.md).
+Contributions should be focused, documented and reviewable. Do not commit credentials, private keys, access tokens, personal data or production secrets. See [SECURITY.md](docs/SECURITY.md).
 
 ## Licence
 
-Aucune licence n'a encore été choisie. Tant qu'une licence n'est pas ajoutée, ne pas considérer que ce dépôt autorise la réutilisation, la modification ou la redistribution de son contenu.
+No licence has been selected yet. Until a licence is added, do not assume that the repository grants permission to reuse, modify or redistribute its contents.
